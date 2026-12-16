@@ -1,0 +1,792 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ROYASH | Creative Digital Studio</title>
+
+<meta name="description" content="ROYASH - Creative website design, web development and video editing portfolio.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #08090d;
+    --panel: #11131b;
+    --white: #f5f5fa;
+    --muted: #a0a3b2;
+    --blue: #5b8cff;
+    --purple: #a66cff;
+    --line: rgba(255,255,255,.10);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 84%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+header {
+    height: 82px;
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,9,13,.88);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.nav-contact {
+    border: 1px solid var(--blue);
+    padding: 11px 19px;
+    border-radius: 30px;
+    color: white !important;
+}
+
+.hero {
+    min-height: 690px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: var(--purple);
+    filter: blur(180px);
+    opacity: .18;
+    right: -100px;
+    top: 40px;
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: var(--blue);
+    filter: blur(150px);
+    opacity: .15;
+    left: -150px;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    animation: rise 1s ease;
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(48px, 8vw, 94px);
+    line-height: 1.05;
+    margin: 24px 0;
+    max-width: 900px;
+    letter-spacing: -4px;
+}
+
+.gradient {
+    background: linear-gradient(90deg, #65a0ff, #b47bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    max-width: 590px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 26px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: linear-gradient(110deg, #397bff, #985bff);
+    color: white;
+}
+
+.btn-secondary {
+    border: 1px solid var(--line);
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px #537fff30;
+}
+
+.section {
+    padding: 100px 0;
+}
+
+.section-heading {
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 5vw, 48px);
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-text {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 2;
+}
+
+.about-text p {
+    margin-bottom: 18px;
+}
+
+.about-card {
+    border: 1px solid var(--line);
+    background: linear-gradient(145deg, #151925, #0c0e15);
+    padding: 35px;
+    border-radius: 18px;
+}
+
+.about-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
+.about-card p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 35px;
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--blue);
+}
+
+.service-icon {
+    font-size: 35px;
+    margin-bottom: 22px;
+}
+
+.service-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    margin-bottom: 13px;
+}
+
+.service-card p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.skill {
+    padding: 13px 20px;
+    background: #151824;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    color: #d7d9e5;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.skill:hover {
+    border-color: var(--blue);
+    color: white;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project {
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    overflow: hidden;
+    background: var(--panel);
+    transition: .3s;
+}
+
+.project:hover {
+    transform: translateY(-7px);
+    border-color: var(--purple);
+}
+
+.project-image {
+    height: 240px;
+    background: linear-gradient(135deg, #17213a, #39245c);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-placeholder {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 35px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.project-info {
+    padding: 25px;
+}
+
+.project-info small {
+    color: var(--blue);
+    letter-spacing: 2px;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.project-info h3 {
+    margin: 12px 0;
+    font-size: 23px;
+}
+
+.project-info p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 18px;
+    color: #8cb3ff;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.contact-box {
+    padding: 65px 35px;
+    text-align: center;
+    background:
+    radial-gradient(circle at 50% 100%, #55318a55, transparent 55%),
+    #11131b;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+}
+
+.contact-box h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(34px, 5vw, 54px);
+    margin: 15px 0;
+}
+
+.contact-box p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+footer {
+    padding: 30px 0;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+footer strong {
+    color: white;
+    letter-spacing: 2px;
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 850px) {
+    .container {
+        width: 90%;
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 600px;
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        height: auto;
+        padding: 18px 0;
+    }
+
+    .nav {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .nav-contact {
+        display: none;
+    }
+
+    .hero {
+        min-height: 570px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .services-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 70px 0;
+    }
+
+    .contact-box {
+        padding: 45px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container nav">
+
+        <a href="#home" class="logo">
+            ROYASH<span>.</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="#contact" class="nav-contact">Let's Talk ↗</a>
+
+    </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="container hero-content">
+
+        <div class="eyebrow">
+            CREATIVE DIGITAL STUDIO
+        </div>
+
+        <h1>
+            We Build<br>
+            <span class="gradient">Digital Experiences.</span>
+        </h1>
+
+        <p class="hero-description">
+            Welcome to ROYASH. A creative space focused on
+            modern website design, digital experiences and
+            cinematic video editing.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn btn-primary">
+                Explore My Work ↗
+            </a>
+
+            <a href="#contact" class="btn btn-secondary">
+                Let's Connect
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">GET TO KNOW ROYASH</div>
+            <h2>Creativity Meets Technology.</h2>
+        </div>
+
+        <div class="about-grid">
+
+            <div class="about-text">
+                <p>
+                    I'm building ROYASH as a creative digital
+                    brand with a passion for website design,
+                    development and video editing.
+                </p>
+
+                <p>
+                    My focus is on creating clean layouts,
+                    attractive visuals and user-friendly
+                    digital experiences.
+                </p>
+
+                <p>
+                    Every project is an opportunity to learn,
+                    experiment and turn an idea into something
+                    people can experience.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3>My Creative Approach</h3>
+                <p>
+                    Understand the idea. Plan the design.
+                    Build with care. Improve every detail.
+                    Deliver a polished experience.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section" id="services">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">WHAT I DO</div>
+            <h2>My Services.</h2>
+            <p>Creative solutions for digital businesses and brands.</p>
+        </div>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <div class="service-icon">✦</div>
+                <h3>Website Design</h3>
+                <p>
+                    Modern, attractive and responsive websites
+                    designed to give businesses a professional
+                    online presence.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">⌘</div>
+                <h3>Web Development</h3>
+                <p>
+                    Functional websites built using HTML,
+                    CSS and JavaScript with attention to
+                    structure and usability.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">▶</div>
+                <h3>Video Editing</h3>
+                <p>
+                    Creative video edits, promotional videos,
+                    social media Reels and engaging visual
+                    content.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">◈</div>
+                <h3>Creative Branding</h3>
+                <p>
+                    Visual concepts and digital presentation
+                    ideas to help brands build a consistent
+                    identity.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section" id="skills">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">MY TOOLKIT</div>
+            <h2>Skills & Technologies.</h2>
+            <p>My current learning and creative toolkit.</p>
+        </div>
+
+        <div class="skills">
+            <span class="skill">HTML5</span>
+            <span class="skill">CSS3</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">Responsive Design</span>
+            <span class="skill">VS Code</span>
+            <span class="skill">GitHub</span>
+            <span class="skill">Canva</span>
+            <span class="skill">Video Editing</span>
+            <span class="skill">Web Design</span>
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="projects">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">SELECTED WORK</div>
+            <h2>Featured Projects.</h2>
+            <p>A showcase of my practice and creative work.</p>
+        </div>
+
+        <div class="projects-grid">
+
+            <article class="project">
+
+                <div class="project-image">
+                    <div class="project-placeholder">URBAN BREW ☕</div>
+                </div>
+
+                <div class="project-info">
+                    <small>WEB DESIGN / PROJECT 01</small>
+
+                    <h3>Urban Brew Café</h3>
+
+                    <p>
+                        A premium café website featuring a
+                        modern menu, coffee photography,
+                        customer reviews and responsive layout.
+                    </p>
+
+                    <a
+                    class="project-link"
+                    href="https://bharatvaydande9-del.github.io/urban-brew-cafe/"
+                    target="_blank"
+                    rel="noopener">
+                        Visit Live Website ↗
+                    </a>
+                </div>
+
+            </article>
+
+            <article class="project">
+
+                <div class="project-image">
+                    <div class="project-placeholder">
+                        ROYASH STUDIO
+                    </div>
+                </div>
+
+                <div class="project-info">
+                    <small>BRANDING / PROJECT 02</small>
+
+                    <h3>ROYASH Portfolio</h3>
+
+                    <p>
+                        A personal creative portfolio presenting
+                        website design, development services
+                        and video editing.
+                    </p>
+
+                    <a class="project-link" href="#home">
+                        You're Viewing This Project ↗
+                    </a>
+                </div>
+
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<section class="section" id="contact">
+    <div class="container">
+
+        <div class="contact-box">
+
+            <div class="eyebrow">HAVE A PROJECT IN MIND?</div>
+
+            <h2>Let's Create Something <span class="gradient">Great.</span></h2>
+
+            <p>
+                Have an idea for a website or creative video?
+                Let's connect and discuss your project.
+            </p>
+
+            <!-- Replace the email below with your real contact email -->
+            <a class="btn btn-primary"
+               href="mailto:YOUR_EMAIL@example.com?subject=Project%20Enquiry">
+                Contact ROYASH ↗
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container footer-content">
+
+        <strong>ROYASH.</strong>
+
+        <span>Designed with creativity. Built with passion.</span>
+
+        <span>© 2026 ROYASH. Portfolio project.</span>
+
+    </div>
+</footer>
+
+</body>
+</html>
